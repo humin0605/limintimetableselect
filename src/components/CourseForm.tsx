@@ -6,6 +6,16 @@ import type { Course, Day, TagColor } from "@/lib/types";
 import { DAYS, DAY_LABEL, TAG_COLORS } from "@/lib/types";
 import { toMinutes } from "@/lib/schedule";
 
+const TIME_OPTIONS: string[] = (() => {
+  const out: string[] = [];
+  for (let h = 9; h <= 18; h++) {
+    for (const m of [0, 30]) {
+      out.push(`${String(h).padStart(2, "0")}:${m === 0 ? "00" : "30"}`);
+    }
+  }
+  return out;
+})();
+
 interface Props {
   initial?: Course;
   onSubmit: (c: Omit<Course, "id">) => void;
@@ -114,21 +124,29 @@ export function CourseForm({ initial, onSubmit, onCancel }: Props) {
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="space-y-1.5">
           <Label htmlFor="start">시작</Label>
-          <Input
+          <select
             id="start"
-            type="time"
             value={form.start}
             onChange={(e) => setForm({ ...form, start: e.target.value })}
-          />
+            className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
+          >
+            {TIME_OPTIONS.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="end">종료</Label>
-          <Input
+          <select
             id="end"
-            type="time"
             value={form.end}
             onChange={(e) => setForm({ ...form, end: e.target.value })}
-          />
+            className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-ring"
+          >
+            {TIME_OPTIONS.map((t) => (
+              <option key={t} value={t}>{t}</option>
+            ))}
+          </select>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="room">강의실</Label>
