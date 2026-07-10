@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
 import { TimetableGrid } from "@/components/TimetableGrid";
+import { RiminMark } from "@/components/RiminMark";
 import { useCourses, usePlans } from "@/lib/storage";
 import { detectConflicts, planCourses } from "@/lib/schedule";
 
@@ -24,7 +25,9 @@ function ComparePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black tracking-tight sm:text-3xl">시간표 비교</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-black tracking-tight sm:text-3xl">
+          시간표 비교 <RiminMark size={32} />
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           최대 5개의 시간표를 나란히 놓고 비교할 수 있습니다.
         </p>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, LayoutGrid, ListPlus, SplitSquareHorizontal } from "lucide-react";
+import { RiminMark } from "@/components/RiminMark";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -16,6 +17,7 @@ function Index() {
           수강신청 전에,
           <br />
           시간표 <span className="text-primary">5개</span>를 나란히 비교하세요.
+          <RiminMark size={44} className="ml-2 sm:size-14" />
         </h1>
         <p className="mt-5 max-w-xl text-base text-muted-foreground sm:text-lg">
           강의 후보를 한 번 입력해두고, A안·B안·C안·D안·E안까지 조합을 바꿔가며
