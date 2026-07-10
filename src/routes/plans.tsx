@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { TimetableGrid } from "@/components/TimetableGrid";
+import { RiminMark } from "@/components/RiminMark";
 import { useCourses, usePlans } from "@/lib/storage";
 import { detectConflicts, planCourses } from "@/lib/schedule";
 import { DAY_LABEL, MAX_PLANS } from "@/lib/types";
@@ -45,7 +46,9 @@ function PlansPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black tracking-tight sm:text-3xl">시간표 만들기</h1>
+          <h1 className="flex items-center gap-2 text-2xl font-black tracking-tight sm:text-3xl">
+            시간표 만들기 <RiminMark size={32} />
+          </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             최대 {MAX_PLANS}개의 시간표 안을 만들고 강의 후보를 담아보세요.
           </p>

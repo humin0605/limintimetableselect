@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { CourseForm } from "@/components/CourseForm";
 import { Button } from "@/components/ui/button";
+import { RiminMark } from "@/components/RiminMark";
 import { useCourses, usePlans } from "@/lib/storage";
 import { DAY_LABEL } from "@/lib/types";
 import type { Course } from "@/lib/types";
@@ -28,7 +29,9 @@ function CoursesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-black tracking-tight sm:text-3xl">강의 후보</h1>
+        <h1 className="flex items-center gap-2 text-2xl font-black tracking-tight sm:text-3xl">
+          강의 후보 <RiminMark size={32} />
+        </h1>
         <p className="mt-1 text-sm text-muted-foreground">
           시간표 안에 담을 강의를 하나씩 등록하세요. 등록한 강의는 여러 시간표에서 재사용됩니다.
         </p>
