@@ -52,10 +52,3 @@ export function planCourses(plan: Plan, courses: Course[]): Course[] {
 export const GRID_START = 9 * 60; // 09:00
 export const GRID_END = 22 * 60; // 22:00
 export const SLOT = 30;
-
-export function tagStyle(color: number): React.CSSProperties {
-  return {
-    backgroundColor: `var(--tag-${color})`,
-    color: `var(--tag-${color}-fg)`,
-  };
-}
