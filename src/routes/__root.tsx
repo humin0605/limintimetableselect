@@ -88,11 +88,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "리민이의 시간표 비교하기" },
       {
         property: "og:description",
-        content: "여러 시간표를 만들고 겹치는 강의를 한눈에 확인하세요.",
+        content: "수강신청 전 강의 후보를 입력하고 최대 5개의 시간표 안을 만들어 나란히 비교하세요.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "리민이의 시간표 비교하기" },
+      { name: "twitter:description", content: "수강신청 전 강의 후보를 입력하고 최대 5개의 시간표 안을 만들어 나란히 비교하세요." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/CyMargtVHpcVVZN1ZmJ0H59zoTs2/social-images/social-1783646250222-리민이_1대1.webp" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/CyMargtVHpcVVZN1ZmJ0H59zoTs2/social-images/social-1783646250222-리민이_1대1.webp" },
     ],
     links: [
       {
