@@ -8,6 +8,7 @@ import {
   Scripts,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { CalendarDays } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -77,11 +78,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "리민이의 시간표 비교하기" },
+      {
+        name: "description",
+        content:
+          "수강신청 전 강의 후보를 입력하고 최대 5개의 시간표 안을 만들어 나란히 비교하세요.",
+      },
+      { name: "author", content: "리민" },
+      { property: "og:title", content: "리민이의 시간표 비교하기" },
+      {
+        property: "og:description",
+        content: "여러 시간표를 만들고 겹치는 강의를 한눈에 확인하세요.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -119,8 +127,42 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="min-h-screen bg-background text-foreground">
+        <header className="border-b border-border bg-card">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+            <Link to="/" className="flex items-center gap-2">
+              <span className="grid h-8 w-8 place-items-center rounded-md bg-primary text-primary-foreground">
+                <CalendarDays className="h-4 w-4" />
+              </span>
+              <span className="text-sm font-bold tracking-tight sm:text-base">
+                리민이의 시간표 비교하기
+              </span>
+            </Link>
+            <nav className="flex items-center gap-1 text-sm">
+              {[
+                { to: "/courses", label: "강의 후보" },
+                { to: "/plans", label: "시간표 만들기" },
+                { to: "/compare", label: "비교하기" },
+              ].map((n) => (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  className="rounded-md px-2.5 py-1.5 text-muted-foreground transition hover:bg-muted hover:text-foreground sm:px-3"
+                  activeProps={{
+                    className:
+                      "rounded-md px-2.5 py-1.5 sm:px-3 text-primary font-semibold bg-primary/10",
+                  }}
+                >
+                  {n.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </header>
+        <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+          <Outlet />
+        </main>
+      </div>
     </QueryClientProvider>
   );
 }

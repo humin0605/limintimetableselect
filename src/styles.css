@@ -69,8 +69,8 @@
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.52 0.26 264);
+  --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
@@ -81,7 +81,17 @@
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.929 0.013 255.508);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --ring: oklch(0.52 0.26 264);
+
+  /* Course tag palette (soft pastels) */
+  --tag-1: #DBE7FF; --tag-1-fg: #0B2A6B;
+  --tag-2: #E8E0FF; --tag-2-fg: #2E1A6B;
+  --tag-3: #FFE0EC; --tag-3-fg: #6B1A3E;
+  --tag-4: #FFE7D1; --tag-4-fg: #6B3A0B;
+  --tag-5: #FFF4C2; --tag-5-fg: #5C4A0B;
+  --tag-6: #D8F5DA; --tag-6-fg: #124B1E;
+  --tag-7: #CFEFF7; --tag-7-fg: #0B4B5C;
+  --tag-8: #ECECEC; --tag-8-fg: #202020;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
