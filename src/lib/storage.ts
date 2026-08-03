@@ -46,8 +46,14 @@ export function useCourses() {
   const removeCourse = useCallback((id: string) => {
     setCourses((prev) => prev.filter((c) => c.id !== id));
   }, []);
+  const reorderCourses = useCallback((ids: string[]) => {
+    setCourses((prev) => {
+      const byId = new Map(prev.map((c) => [c.id, c]));
+      return ids.map((id) => byId.get(id)).filter((c): c is Course => Boolean(c));
+    });
+  }, []);
 
-  return { courses, addCourse, updateCourse, removeCourse, hydrated };
+  return { courses, addCourse, updateCourse, removeCourse, reorderCourses, hydrated };
 }
 
 export function usePlans() {
