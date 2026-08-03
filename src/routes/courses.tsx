@@ -126,7 +126,7 @@ function CoursesPage() {
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
     useSensor(KeyboardSensor, {
-      coordinateGetter: verticalListSortingStrategy,
+      coordinateGetter: sortableKeyboardCoordinates,
     })
   );
 
