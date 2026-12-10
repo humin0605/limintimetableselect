@@ -65,6 +65,7 @@ export function CourseEditor({ mode, value, onChange, onSave, onCancel, onDelete
   const [confirmDelete, setConfirmDelete] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
 
+  // 입력 순서(Tab): 강의명 → 교수명 → 강의실 → 색상 → 시간 → 요일 → 저장
   // 데스크톱에서는 강의명 칸에 바로 커서 (모바일은 키보드가 갑자기 뜨지 않도록 생략)
   useEffect(() => {
     const coarse =
@@ -129,6 +130,68 @@ export function CourseEditor({ mode, value, onChange, onSave, onCancel, onDelete
         className="w-full border-0 border-b-2 border-border bg-transparent px-0 pb-1.5 text-xl font-semibold outline-none transition-colors placeholder:font-normal placeholder:text-muted-foreground focus:border-primary"
       />
 
+      {/* 교수명 */}
+      <div className="flex items-center gap-3">
+        <User className="h-4 w-4 shrink-0 text-muted-foreground" />
+        <input
+          value={value.professor}
+          onChange={(e) => set({ professor: e.target.value })}
+          placeholder="교수명 (선택)"
+          aria-label="교수명"
+          className={inputCls}
+        />
+      </div>
+
+      {/* 강의실 */}
+      <div className="flex items-center gap-3">
+        <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" />
+        <input
+          value={value.room}
+          onChange={(e) => set({ room: e.target.value })}
+          placeholder="강의실 (선택)"
+          aria-label="강의실"
+          className={inputCls}
+        />
+      </div>
+
+      {/* 색상: Tab 한 번으로 들어오고, ← → 방향키로 색 선택 */}
+      <div className="flex items-center gap-3">
+        <Palette className="h-4 w-4 shrink-0 text-muted-foreground" />
+        <div
+          role="radiogroup"
+          aria-label="색상"
+          className="flex flex-wrap gap-1.5"
+          onKeyDown={(e) => {
+            const i = TAG_COLORS.indexOf(value.color);
+            let next = -1;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % TAG_COLORS.length;
+            if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+              next = (i - 1 + TAG_COLORS.length) % TAG_COLORS.length;
+            if (next < 0) return;
+            e.preventDefault();
+            set({ color: TAG_COLORS[next] });
+            const buttons = e.currentTarget.querySelectorAll<HTMLButtonElement>("button");
+            buttons[next]?.focus();
+          }}
+        >
+          {TAG_COLORS.map((c) => (
+            <button
+              type="button"
+              key={c}
+              role="radio"
+              aria-checked={value.color === c}
+              tabIndex={value.color === c ? 0 : -1}
+              onClick={() => set({ color: c })}
+              aria-label={`색상 ${c}`}
+              className={`h-6 w-6 rounded-full border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 ${
+                value.color === c ? "border-foreground" : "border-transparent hover:scale-110"
+              }`}
+              style={{ backgroundColor: `var(--tag-${c})` }}
+            />
+          ))}
+        </div>
+      </div>
+
       {/* 시간 + 요일 */}
       <div className="flex gap-3">
         <Clock className="mt-2 h-4 w-4 shrink-0 text-muted-foreground" />
@@ -183,50 +246,6 @@ export function CourseEditor({ mode, value, onChange, onSave, onCancel, onDelete
           <p className="text-[11px] text-muted-foreground">
             같은 시간에 수업이 있는 요일을 모두 골라주세요.
           </p>
-        </div>
-      </div>
-
-      {/* 교수명 */}
-      <div className="flex items-center gap-3">
-        <User className="h-4 w-4 shrink-0 text-muted-foreground" />
-        <input
-          value={value.professor}
-          onChange={(e) => set({ professor: e.target.value })}
-          placeholder="교수명 (선택)"
-          aria-label="교수명"
-          className={inputCls}
-        />
-      </div>
-
-      {/* 강의실 */}
-      <div className="flex items-center gap-3">
-        <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" />
-        <input
-          value={value.room}
-          onChange={(e) => set({ room: e.target.value })}
-          placeholder="강의실 (선택)"
-          aria-label="강의실"
-          className={inputCls}
-        />
-      </div>
-
-      {/* 색상 */}
-      <div className="flex items-center gap-3">
-        <Palette className="h-4 w-4 shrink-0 text-muted-foreground" />
-        <div className="flex flex-wrap gap-1.5">
-          {TAG_COLORS.map((c) => (
-            <button
-              type="button"
-              key={c}
-              onClick={() => set({ color: c })}
-              aria-label={`색상 ${c}`}
-              aria-pressed={value.color === c}
-              className={`h-6 w-6 rounded-full border-2 transition ${
-                value.color === c ? "border-foreground" : "border-transparent hover:scale-110"
-              }`}
-              style={{ backgroundColor: `var(--tag-${c})` }}
-            />
-          ))}
         </div>
       </div>
 

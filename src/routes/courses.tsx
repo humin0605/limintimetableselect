@@ -31,7 +31,7 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useCourses, usePlans } from "@/lib/storage";
 import { fmtHM, toMinutes } from "@/lib/schedule";
-import { DAY_LABEL, TAG_COLORS } from "@/lib/types";
+import { DAY_LABEL } from "@/lib/types";
 import type { Course, Day } from "@/lib/types";
 
 export const Route = createFileRoute("/courses")({
@@ -163,8 +163,7 @@ function CoursesPage() {
         days: [day],
         start: fmtHM(start),
         end: fmtHM(end),
-        // 후보마다 색이 다르게 자동 배정 (팝업에서 바꿀 수 있음)
-        color: TAG_COLORS[courses.length % TAG_COLORS.length],
+        color: 1, // 기본 색상은 항상 1번 (팝업에서 바꿀 수 있음)
       },
       anchor: { day, start, end },
     });
