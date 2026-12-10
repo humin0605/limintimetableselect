@@ -75,7 +75,8 @@ export function TimetableGrid({ courses, compact = false, size }: Props) {
   return (
     <div className="w-full overflow-x-auto rounded-lg border border-border bg-card">
       <div
-        className={`grid ${S.minW}`}
+        // pb-2: 맨 아래 "22:00" 글자가 칸 밖으로 삐져나와 세로 스크롤바가 생기지 않도록 여백
+        className={`grid pb-2 ${S.minW}`}
         style={{ gridTemplateColumns: `${S.gutter}px repeat(5, 1fr)` }}
       >
         {/* Header */}
