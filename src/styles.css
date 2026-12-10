@@ -3,6 +3,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* iframe(티스토리 등) 안에서 열렸을 때만 적용: 예) embedded:py-4 */
+@custom-variant embedded (&:is(.is-embedded *));
 
 /*
  * Design system definition.
@@ -150,5 +152,12 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+
+  /* iframe 안: 바깥 여백·가로 스크롤 없애기 */
+  html.is-embedded,
+  html.is-embedded body {
+    margin: 0;
+    overflow-x: hidden;
   }
 }

@@ -27,6 +27,12 @@ function PlansPage() {
   const { courses } = useCourses();
   const { plans, addPlan, updatePlan, removePlan, toggleCourse } = usePlans();
   const [activeId, setActiveId] = useState<string | null>(null);
+  // iframe 안에서는 브라우저 confirm() 창이 막힐 수 있어 화면 안에서 한 번 더 확인합니다.
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  useEffect(() => {
+    setConfirmDelete(false);
+  }, [activeId]);
 
   useEffect(() => {
     if (plans.length === 0) {
@@ -53,11 +59,7 @@ function PlansPage() {
             최대 {MAX_PLANS}개의 시간표 안을 만들고 강의 후보를 담아보세요.
           </p>
         </div>
-        <Button
-          onClick={addPlan}
-          disabled={plans.length >= MAX_PLANS}
-          className="gap-1.5"
-        >
+        <Button onClick={addPlan} disabled={plans.length >= MAX_PLANS} className="gap-1.5">
           <Plus className="h-4 w-4" /> 새 시간표
         </Button>
       </div>
@@ -98,16 +100,33 @@ function PlansPage() {
                   onChange={(e) => updatePlan(active.id, { name: e.target.value })}
                   className="max-w-[220px]"
                 />
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    if (confirm(`"${active.name}"을 삭제할까요?`)) removePlan(active.id);
-                  }}
-                  className="gap-1.5"
-                >
-                  <Trash2 className="h-4 w-4" /> 시간표 삭제
-                </Button>
+                {confirmDelete ? (
+                  <div className="flex flex-wrap items-center gap-2 text-sm">
+                    <span className="text-muted-foreground">"{active.name}"을 삭제할까요?</span>
+                    <Button
+                      variant="destructive"
+                      size="sm"
+                      onClick={() => {
+                        removePlan(active.id);
+                        setConfirmDelete(false);
+                      }}
+                    >
+                      삭제
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => setConfirmDelete(false)}>
+                      취소
+                    </Button>
+                  </div>
+                ) : (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setConfirmDelete(true)}
+                    className="gap-1.5"
+                  >
+                    <Trash2 className="h-4 w-4" /> 시간표 삭제
+                  </Button>
+                )}
               </div>
 
               {conflicts.length > 0 && (
@@ -128,9 +147,7 @@ function PlansPage() {
 
               <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
                 <aside className="space-y-2">
-                  <h2 className="text-sm font-semibold text-muted-foreground">
-                    강의 담기
-                  </h2>
+                  <h2 className="text-sm font-semibold text-muted-foreground">강의 담기</h2>
                   {courses.length === 0 ? (
                     <div className="rounded-lg border border-dashed border-border bg-card p-4 text-xs text-muted-foreground">
                       먼저 "강의 후보" 페이지에서 강의를 등록하세요.

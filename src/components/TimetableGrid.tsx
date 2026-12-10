@@ -1,13 +1,6 @@
 import type { Course, Day } from "@/lib/types";
 import { DAYS, DAY_LABEL } from "@/lib/types";
-import {
-  GRID_END,
-  GRID_START,
-  SLOT,
-  fmtHM,
-  overlaps,
-  toMinutes,
-} from "@/lib/schedule";
+import { GRID_END, GRID_START, SLOT, fmtHM, overlaps, toMinutes } from "@/lib/schedule";
 
 interface Props {
   courses: Course[];
@@ -41,7 +34,7 @@ export function TimetableGrid({ courses, compact = false }: Props) {
   return (
     <div className="w-full overflow-x-auto rounded-lg border border-border bg-card">
       <div
-        className="grid min-w-[520px]"
+        className={`grid ${compact ? "min-w-[240px]" : "min-w-[480px]"}`}
         style={{ gridTemplateColumns: `${compact ? 32 : 48}px repeat(5, 1fr)` }}
       >
         {/* Header */}
@@ -112,9 +105,7 @@ export function TimetableGrid({ courses, compact = false }: Props) {
                     title={`${c.name} (${c.start}~${c.end})`}
                   >
                     <div className="truncate font-semibold">{c.name}</div>
-                    {!compact && c.room && (
-                      <div className="truncate opacity-80">{c.room}</div>
-                    )}
+                    {!compact && c.room && <div className="truncate opacity-80">{c.room}</div>}
                   </div>
                 );
               })}
